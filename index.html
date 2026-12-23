@@ -1,51 +1,489 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>STUDYOS | Study Planner</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <header>
-    <h1>STUDYOS</h1>
-    <p>Your personal study planner</p>
-  </header>
+    <title>STUDYOS | Student Academic Portal</title>
 
-  <main>
-    <section class="welcome">
-      <h2>Welcome to STUDYOS</h2>
-      <p>Plan your studies. Track your progress. Achieve your goals.</p>
-    </section>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
 
-    <section class="dashboard">
-      <div class="card">
-        <h3>Today's Tasks</h3>
-        <p>0 tasks</p>
-      </div>
+  <body>
+    <div class="app-container">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-icon">S</div>
+          <div>
+            <h2>STUDYOS</h2>
+            <span>STUDENT PORTAL</span>
+          </div>
+        </div>
 
-      <div class="card">
-        <h3>Study Hours</h3>
-        <p>0 hours</p>
-      </div>
+        <div class="sidebar-section">
+          <p class="sidebar-label">MAIN MENU</p>
 
-      <div class="card">
-        <h3>Completed</h3>
-        <p>0 tasks</p>
-      </div>
-    </section>
+          <nav class="sidebar-nav">
+            <a href="#" class="nav-link active"> <span>▦</span> Dashboard </a>
 
-    <section class="tasks">
-      <h2>My Study Tasks</h2>
-      <p>Your study tasks will appear here.</p>
-    </section>
-  </main>
+            <a href="#courses" class="nav-link"> <span>▤</span> My Courses </a>
 
-  <footer>
+            <a href="#timetable" class="nav-link"> <span>▦</span> Timetable </a>
 
-    <p>&copy; 2026 STUDYOS | Group 22</p>
-  </footer>
-<script type="module" src="/src/app.ts"></script>
-</body>
+            <a href="#assignments" class="nav-link">
+              <span>☷</span> Assignments
+            </a>
+
+            <a href="#examinations" class="nav-link">
+              <span>✎</span> Examinations
+            </a>
+          </nav>
+        </div>
+
+        <div class="sidebar-section">
+          <p class="sidebar-label">PRODUCTIVITY</p>
+
+          <nav class="sidebar-nav">
+            <a href="#focus" class="nav-link"> <span>◷</span> Focus Timer </a>
+
+            <a href="#grades" class="nav-link"> <span>▥</span> Grades & GPA </a>
+
+            <a href="#analytics" class="nav-link"> <span>◫</span> Analytics </a>
+          </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+          <a href="#settings" class="nav-link"> <span>⚙</span> Settings </a>
+
+          <div class="profile">
+            <div class="profile-avatar">CD</div>
+            <div>
+              <strong>Student Account</strong>
+              <small>University Student</small>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-content">
+        <!-- TOPBAR -->
+        <header class="topbar">
+          <div class="mobile-brand">
+            <div class="brand-icon">S</div>
+            <h2>STUDYOS</h2>
+          </div>
+
+          <div class="breadcrumb">
+            <span>Pages</span>
+            <strong>/ Dashboard</strong>
+          </div>
+
+          <div class="topbar-actions">
+            <button class="notification-button" aria-label="Notifications">
+              ♧
+              <span class="notification-dot"></span>
+            </button>
+
+            <div class="topbar-avatar">CD</div>
+          </div>
+        </header>
+
+        <!-- DASHBOARD CONTENT -->
+        <div class="content-wrapper">
+          <!-- WELCOME -->
+          <section class="welcome-section">
+            <div>
+              <p class="eyebrow">STUDENT ACADEMIC PORTAL</p>
+              <h1>Welcome back, Student!</h1>
+              <p>
+                Stay organised, manage your academics and make every study
+                session count.
+              </p>
+            </div>
+
+            <div class="welcome-date">
+              <span>ACADEMIC SESSION</span>
+              <strong>2026 / 2027</strong>
+            </div>
+          </section>
+
+          <!-- STATISTICS -->
+          <section class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-heading">
+                <span>Enrolled Courses</span>
+                <div class="stat-icon blue">▤</div>
+              </div>
+              <h2 id="stat-courses">0</h2>
+              <p>Active courses</p>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-heading">
+                <span>Pending Tasks</span>
+                <div class="stat-icon gold">☷</div>
+              </div>
+              <h2 id="stat-pending">0</h2>
+              <p>Tasks to complete</p>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-heading">
+                <span>Study Hours</span>
+                <div class="stat-icon green">◷</div>
+              </div>
+              <h2>0 hrs</h2>
+              <p>Total study time</p>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-heading">
+                <span>Completed Tasks</span>
+                <div class="stat-icon purple">✓</div>
+              </div>
+              <h2 id="stat-completed">0</h2>
+              <p>Successfully completed</p>
+            </article>
+          </section>
+          <!-- COURSES SECTION -->
+          <section class="panel courses-section" id="courses">
+            <div class="panel-header">
+              <div>
+                <h2>My Courses</h2>
+                <p>Manage your registered university courses</p>
+              </div>
+
+              <button class="primary-button" id="add-course-btn">
+                + Add Course
+              </button>
+            </div>
+
+            <div class="courses-summary">
+              <div>
+                <span>Total Courses</span>
+                <strong id="total-courses">0</strong>
+              </div>
+
+              <div>
+                <span>Total Credit Hours</span>
+                <strong id="total-credits">0</strong>
+              </div>
+            </div>
+
+            <div class="course-list" id="course-list">
+              <div class="empty-state" id="courses-empty">
+                <div class="empty-icon">▤</div>
+                <h3>No courses added yet</h3>
+                <p>
+                  Add your university courses to start organising your semester.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ADD COURSE DIALOG -->
+          <dialog id="course-dialog" class="course-dialog">
+            <form id="course-form">
+              <div class="dialog-header">
+                <div>
+                  <h2>Add a New Course</h2>
+                  <p>Enter your course registration details.</p>
+                </div>
+
+                <button
+                  type="button"
+                  id="close-course-dialog"
+                  class="close-button"
+                >
+                  &times;
+                </button>
+              </div>
+
+              <div class="form-group">
+                <label for="course-code">Course Code</label>
+                <input
+                  type="text"
+                  id="course-code"
+                  placeholder="e.g. DCIT 323"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="course-title">Course Title</label>
+                <input
+                  type="text"
+                  id="course-title"
+                  placeholder="e.g. Multimedia and Web Design"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="course-lecturer">Lecturer</label>
+                <input
+                  type="text"
+                  id="course-lecturer"
+                  placeholder="Enter lecturer's name"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="course-credits">Credit Hours</label>
+                <input
+                  type="number"
+                  id="course-credits"
+                  min="1"
+                  max="30"
+                  placeholder="e.g. 3"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="course-semester">Semester</label>
+                <select id="course-semester" required>
+                  <option value="">Select semester</option>
+                  <option value="First Semester">First Semester</option>
+                  <option value="Second Semester">Second Semester</option>
+                </select>
+              </div>
+
+              <div class="dialog-actions">
+                <button
+                  type="button"
+                  id="cancel-course"
+                  class="secondary-button"
+                >
+                  Cancel
+                </button>
+
+                <button type="submit" class="primary-button">
+                  Save Course
+                </button>
+              </div>
+            </form>
+          </dialog>
+
+          <!-- MAIN DASHBOARD GRID -->
+          <div class="dashboard-grid">
+            <!-- TIMETABLE -->
+            <section class="panel timetable" id="timetable">
+              <div class="panel-header">
+                <div>
+                  <h2>Today's Timetable</h2>
+                  <p>Your scheduled academic activities</p>
+                </div>
+
+                <a href="#timetable">View timetable →</a>
+              </div>
+
+              <div class="empty-state">
+                <div class="empty-icon">▦</div>
+                <h3>No lectures scheduled</h3>
+                <p>
+                  Your timetable will appear here once you add your lectures.
+                </p>
+              </div>
+            </section>
+
+            <!-- ASSIGNMENTS -->
+            <section class="panel assignments" id="assignments">
+              <div class="panel-header">
+                <div>
+                  <h2>Upcoming Assignments</h2>
+                  <p>Keep track of your deadlines</p>
+                </div>
+
+                <button class="primary-button" id="add-assignment-btn">
+                  + Add Assignment
+                </button>
+              </div>
+
+              <div class="assignment-summary">
+                <div>
+                  <span>Total</span>
+                  <strong id="assignment-total">0</strong>
+                </div>
+                <div>
+                  <span>Pending</span>
+                  <strong id="assignment-pending">0</strong>
+                </div>
+                <div>
+                  <span>Overdue</span>
+                  <strong id="assignment-overdue">0</strong>
+                </div>
+              </div>
+
+              <div class="assignment-list" id="assignment-list">
+                <div class="empty-state">
+                  <div class="empty-icon">☷</div>
+                  <h3>No assignments yet</h3>
+                  <p>Add an assignment to start tracking your deadlines.</p>
+                </div>
+              </div>
+            </section>
+
+          <!-- ADD ASSIGNMENT DIALOG -->
+          <dialog id="assignment-dialog" class="course-dialog">
+            <form id="assignment-form">
+              <div class="dialog-header">
+                <div>
+                  <h2 id="assignment-dialog-title">Add an Assignment</h2>
+                  <p>Enter the assignment details.</p>
+                </div>
+
+                <button
+                  type="button"
+                  id="close-assignment-dialog"
+                  class="close-button"
+                >
+                  &times;
+                </button>
+              </div>
+
+              <div class="form-group">
+                <label for="assignment-title">Assignment Title</label>
+                <input
+                  type="text"
+                  id="assignment-title"
+                  placeholder="e.g. Research presentation"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="assignment-course">Course</label>
+                <select id="assignment-course" required>
+                  <option value="">Select a registered course</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="assignment-due-date">Due Date</label>
+                <input type="date" id="assignment-due-date" required />
+              </div>
+
+              <div class="form-group">
+                <label for="assignment-priority">Priority</label>
+                <select id="assignment-priority" required>
+                  <option value="Low">Low</option>
+                  <option value="Medium">Medium</option>
+                  <option value="High">High</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="assignment-description">Description</label>
+                <textarea
+                  id="assignment-description"
+                  rows="4"
+                  placeholder="Optional assignment details"
+                ></textarea>
+              </div>
+
+              <div class="dialog-actions">
+                <button
+                  type="button"
+                  id="cancel-assignment"
+                  class="secondary-button"
+                >
+                  Cancel
+                </button>
+
+                <button
+                  type="submit"
+                  id="save-assignment-btn"
+                  class="primary-button"
+                >
+                  Save Assignment
+                </button>
+              </div>
+            </form>
+          </dialog>
+
+            <!-- STUDY PROGRESS -->
+            <section class="panel progress-panel" id="analytics">
+              <div class="panel-header">
+                <div>
+                  <h2>Study Progress</h2>
+                  <p>Your academic productivity overview</p>
+                </div>
+              </div>
+
+              <div class="progress-content">
+                <div class="progress-circle">
+                  <span id="progress-percent">0%</span>
+                </div>
+
+                <div>
+                  <h3 id="progress-heading">Keep making progress!</h3>
+                  <p id="progress-description">
+                    Complete your assignments to track your progress.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <!-- ANNOUNCEMENTS -->
+            <section class="panel announcements">
+              <div class="panel-header">
+                <div>
+                  <h2>Academic Announcements</h2>
+                  <p>Important updates and reminders</p>
+                </div>
+              </div>
+
+              <div class="announcement-item">
+                <div class="announcement-indicator"></div>
+                <div>
+                  <strong>Welcome to STUDYOS</strong>
+                  <p>Your academic management journey starts here.</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer>
+          <p>© 2026 STUDYOS | Group 22</p>
+          <p>Study smarter. Achieve more.</p>
+        </footer>
+      </main>
+    </div>
+
+    <!-- MOBILE NAVIGATION -->
+    <nav class="mobile-nav">
+      <a href="#" class="mobile-nav-link active">
+        <span>▦</span>
+        <small>Home</small>
+      </a>
+
+      <a href="#courses" class="mobile-nav-link">
+        <span>▤</span>
+        <small>Courses</small>
+      </a>
+
+      <a href="#timetable" class="mobile-nav-link">
+        <span>▦</span>
+        <small>Schedule</small>
+      </a>
+
+      <a href="#assignments" class="mobile-nav-link">
+        <span>☷</span>
+        <small>Tasks</small>
+      </a>
+
+      <a href="#settings" class="mobile-nav-link">
+        <span>⚙</span>
+        <small>Settings</small>
+      </a>
+    </nav>
+
+    <script type="module" src="/src/app.ts"></script>
+  </body>
 </html>
