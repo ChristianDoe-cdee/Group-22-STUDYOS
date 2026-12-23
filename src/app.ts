@@ -628,12 +628,377 @@ function updateDashboardStats(): void {
 }
 
 // ==============================
+// TIMETABLE MANAGEMENT
+// ==============================
+
+type SessionType = "Lecture" | "Tutorial" | "Laboratory" | "Study" | "Other";
+
+type WeekDay =
+  | "Monday"
+  | "Tuesday"
+  | "Wednesday"
+  | "Thursday"
+  | "Friday"
+  | "Saturday"
+  | "Sunday";
+
+interface StudySession {
+  id: string;
+  title: string;
+  courseId: number;
+  courseCode: string;
+  type: SessionType;
+  day: WeekDay;
+  startTime: string;
+  endTime: string;
+  location: string;
+  notes: string;
+}
+
+const weekDays: WeekDay[] = [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday",
+];
+const sessions: StudySession[] = [];
+let editingSessionId: string | null = null;
+
+function saveSessions(): void {
+  localStorage.setItem("studyos-timetable", JSON.stringify(sessions));
+}
+
+function loadSessions(): void {
+  const saved = localStorage.getItem("studyos-timetable");
+  if (!saved) return;
+
+  try {
+    const parsed: unknown = JSON.parse(saved);
+    if (!Array.isArray(parsed)) return;
+    parsed.forEach((item: StudySession) => {
+      if (
+        item &&
+        typeof item.id === "string" &&
+        typeof item.title === "string" &&
+        typeof item.courseId === "number" &&
+        typeof item.courseCode === "string" &&
+        ["Lecture", "Tutorial", "Laboratory", "Study", "Other"].includes(
+          item.type,
+        ) &&
+        weekDays.includes(item.day) &&
+        /^([01]\d|2[0-3]):[0-5]\d$/.test(item.startTime) &&
+        /^([01]\d|2[0-3]):[0-5]\d$/.test(item.endTime) &&
+        item.startTime < item.endTime &&
+        typeof item.location === "string" &&
+        typeof item.notes === "string"
+      )
+        sessions.push(item);
+    });
+  } catch {
+    console.error("Could not load saved timetable sessions.");
+  }
+}
+
+const sessionDialog =
+  document.querySelector<HTMLDialogElement>("#session-dialog");
+const sessionForm = document.querySelector<HTMLFormElement>("#session-form");
+const sessionCourseSelect =
+  document.querySelector<HTMLSelectElement>("#session-course");
+const timetableWeek = document.querySelector<HTMLDivElement>("#timetable-week");
+const addSessionButton =
+  document.querySelector<HTMLButtonElement>("#add-session-btn");
+const dayFilter = document.querySelector<HTMLSelectElement>(
+  "#timetable-day-filter",
+);
+
+function populateSessionCourseOptions(selectedId?: number): void {
+  if (!sessionCourseSelect) return;
+  sessionCourseSelect.innerHTML = `<option value="">Select a registered course</option>`;
+  courses.forEach((course) => {
+    const option = document.createElement("option");
+    option.value = String(course.id);
+    option.textContent = `${course.code} — ${course.title}`;
+    sessionCourseSelect.appendChild(option);
+  });
+  if (selectedId !== undefined) sessionCourseSelect.value = String(selectedId);
+}
+
+function resetSessionForm(): void {
+  sessionForm?.reset();
+  editingSessionId = null;
+  populateSessionCourseOptions();
+  const title = document.querySelector<HTMLElement>("#session-dialog-title");
+  if (title) title.textContent = "Add a Timetable Session";
+  const submit = document.querySelector<HTMLButtonElement>("#save-session-btn");
+  if (submit) submit.textContent = "Save Session";
+}
+
+function openSessionDialog(session?: StudySession): void {
+  if (courses.length === 0) {
+    alert("Please add a course before creating a timetable session.");
+    document.querySelector("#courses")?.scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+
+  resetSessionForm();
+  populateSessionCourseOptions(session?.courseId);
+  if (session) {
+    editingSessionId = session.id;
+    document.querySelector<HTMLInputElement>("#session-title")!.value =
+      session.title;
+    document.querySelector<HTMLSelectElement>("#session-type")!.value =
+      session.type;
+    document.querySelector<HTMLSelectElement>("#session-day")!.value =
+      session.day;
+    document.querySelector<HTMLInputElement>("#session-start")!.value =
+      session.startTime;
+    document.querySelector<HTMLInputElement>("#session-end")!.value =
+      session.endTime;
+    document.querySelector<HTMLInputElement>("#session-location")!.value =
+      session.location;
+    document.querySelector<HTMLTextAreaElement>("#session-notes")!.value =
+      session.notes;
+    const title = document.querySelector<HTMLElement>("#session-dialog-title");
+    if (title) title.textContent = "Edit Timetable Session";
+    const submit =
+      document.querySelector<HTMLButtonElement>("#save-session-btn");
+    if (submit) submit.textContent = "Update Session";
+  }
+  sessionDialog?.showModal();
+}
+
+addSessionButton?.addEventListener("click", () => openSessionDialog());
+document
+  .querySelector<HTMLButtonElement>("#close-session-dialog")
+  ?.addEventListener("click", () => {
+    sessionDialog?.close();
+    resetSessionForm();
+  });
+document
+  .querySelector<HTMLButtonElement>("#cancel-session")
+  ?.addEventListener("click", () => {
+    sessionDialog?.close();
+    resetSessionForm();
+  });
+dayFilter?.addEventListener("change", displayTimetable);
+
+sessionForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const title =
+    document.querySelector<HTMLInputElement>("#session-title")?.value.trim() ??
+    "";
+  const courseId = Number(sessionCourseSelect?.value);
+  const course = courses.find((item) => item.id === courseId);
+  const type = document.querySelector<HTMLSelectElement>("#session-type")
+    ?.value as SessionType;
+  const day = document.querySelector<HTMLSelectElement>("#session-day")
+    ?.value as WeekDay;
+  const startTime =
+    document.querySelector<HTMLInputElement>("#session-start")?.value ?? "";
+  const endTime =
+    document.querySelector<HTMLInputElement>("#session-end")?.value ?? "";
+  const location =
+    document
+      .querySelector<HTMLInputElement>("#session-location")
+      ?.value.trim() ?? "";
+  const notes =
+    document
+      .querySelector<HTMLTextAreaElement>("#session-notes")
+      ?.value.trim() ?? "";
+
+  if (
+    !title ||
+    !course ||
+    !weekDays.includes(day) ||
+    !startTime ||
+    !endTime ||
+    startTime >= endTime ||
+    !["Lecture", "Tutorial", "Laboratory", "Study", "Other"].includes(type)
+  ) {
+    alert(
+      "Please enter valid session details. The end time must be later than the start time.",
+    );
+    return;
+  }
+
+  const conflict = sessions.find(
+    (item) =>
+      item.id !== editingSessionId &&
+      item.day === day &&
+      startTime < item.endTime &&
+      endTime > item.startTime,
+  );
+  if (conflict) {
+    alert(
+      `This session overlaps with ${conflict.title} (${conflict.startTime}–${conflict.endTime}) on ${day}. Please choose another time.`,
+    );
+    return;
+  }
+
+  if (editingSessionId) {
+    const index = sessions.findIndex((item) => item.id === editingSessionId);
+    if (index !== -1)
+      sessions[index] = {
+        id: editingSessionId,
+        title,
+        courseId,
+        courseCode: course.code,
+        type,
+        day,
+        startTime,
+        endTime,
+        location,
+        notes,
+      };
+  } else {
+    sessions.push({
+      id: crypto.randomUUID(),
+      title,
+      courseId,
+      courseCode: course.code,
+      type,
+      day,
+      startTime,
+      endTime,
+      location,
+      notes,
+    });
+  }
+
+  saveSessions();
+  displayTimetable();
+  sessionDialog?.close();
+  resetSessionForm();
+});
+
+function formatTime(time: string): string {
+  const [hourText, minute] = time.split(":");
+  const hour = Number(hourText);
+  const suffix = hour >= 12 ? "PM" : "AM";
+  const displayHour = hour % 12 || 12;
+  return `${displayHour}:${minute} ${suffix}`;
+}
+
+function displayTimetable(): void {
+  if (!timetableWeek) return;
+  timetableWeek.innerHTML = "";
+  const total = document.querySelector<HTMLElement>("#session-total");
+  if (total) total.textContent = String(sessions.length);
+
+  const selectedDay = dayFilter?.value ?? "All";
+  const daysToShow =
+    selectedDay === "All"
+      ? weekDays
+      : weekDays.filter((day) => day === selectedDay);
+  const hasVisibleSessions = sessions.some((session) =>
+    daysToShow.includes(session.day),
+  );
+
+  if (!hasVisibleSessions) {
+    const empty = document.createElement("div");
+    empty.className = "empty-state timetable-empty";
+    const icon = document.createElement("div");
+    icon.className = "empty-icon";
+    icon.textContent = "▦";
+    const heading = document.createElement("h3");
+    heading.textContent =
+      selectedDay === "All"
+        ? "No sessions scheduled"
+        : `No sessions on ${selectedDay}`;
+    const description = document.createElement("p");
+    description.textContent =
+      "Add your lectures and study sessions to build your weekly timetable.";
+    empty.append(icon, heading, description);
+    timetableWeek.appendChild(empty);
+    return;
+  }
+
+  daysToShow.forEach((day) => {
+    const daySessions = sessions
+      .filter((session) => session.day === day)
+      .sort((a, b) => a.startTime.localeCompare(b.startTime));
+    const column = document.createElement("section");
+    column.className = "timetable-day";
+    const heading = document.createElement("h3");
+    heading.className = "timetable-day-heading";
+    heading.textContent = day;
+    const count = document.createElement("span");
+    count.textContent = String(daySessions.length);
+    heading.appendChild(count);
+    column.appendChild(heading);
+
+    if (daySessions.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "timetable-day-empty";
+      empty.textContent = "No sessions";
+      column.appendChild(empty);
+    }
+
+    daySessions.forEach((session) => {
+      const card = document.createElement("article");
+      card.className = "timetable-session-card";
+      const time = document.createElement("p");
+      time.className = "timetable-session-time";
+      time.textContent = `${formatTime(session.startTime)} – ${formatTime(session.endTime)}`;
+      const title = document.createElement("h4");
+      title.textContent = session.title;
+      const course = document.createElement("p");
+      course.className = "timetable-session-course";
+      course.textContent = `${session.courseCode} · ${session.type}`;
+      card.append(time, title, course);
+      if (session.location) {
+        const place = document.createElement("p");
+        place.className = "timetable-session-detail";
+        place.textContent = `⌖ ${session.location}`;
+        card.appendChild(place);
+      }
+      if (session.notes) {
+        const note = document.createElement("p");
+        note.className = "timetable-session-detail";
+        note.textContent = session.notes;
+        card.appendChild(note);
+      }
+
+      const actions = document.createElement("div");
+      actions.className = "timetable-session-actions";
+      const edit = document.createElement("button");
+      edit.type = "button";
+      edit.className = "edit-course-btn";
+      edit.textContent = "Edit";
+      edit.addEventListener("click", () => openSessionDialog(session));
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "delete-course-btn";
+      remove.textContent = "Delete";
+      remove.addEventListener("click", () => {
+        if (!confirm(`Delete the ${session.title} session?`)) return;
+        const index = sessions.findIndex((item) => item.id === session.id);
+        if (index !== -1) sessions.splice(index, 1);
+        saveSessions();
+        displayTimetable();
+      });
+      actions.append(edit, remove);
+      card.appendChild(actions);
+      column.appendChild(card);
+    });
+    timetableWeek.appendChild(column);
+  });
+}
+
+// ==============================
 // INITIALISE APP
 // ==============================
 
 loadCourses();
 loadAssignments();
+loadSessions();
 displayCourses();
 populateAssignmentCourseOptions();
+populateSessionCourseOptions();
 displayAssignments();
+displayTimetable();
 updateDashboardStats();

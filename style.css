@@ -943,3 +943,144 @@ footer {
     flex: 1;
   }
 }
+
+/* ==============================
+   WEEKLY TIMETABLE MODULE
+================================ */
+.timetable {
+  grid-column: 1 / -1;
+}
+.timetable-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: -4px 0 20px;
+}
+.timetable-summary {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin-right: auto;
+}
+.timetable-summary strong {
+  color: var(--primary);
+  font-size: 22px;
+}
+.timetable-summary span,
+.day-filter-label {
+  color: var(--muted);
+  font-size: 12px;
+}
+.day-filter {
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+}
+.timetable-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(150px, 1fr));
+  gap: 12px;
+  overflow-x: auto;
+  padding: 2px 2px 12px;
+}
+.timetable-day {
+  min-width: 150px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+}
+.timetable-day-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary);
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+.timetable-day-heading span {
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--blue-light);
+  color: var(--primary);
+  font-size: 10px;
+}
+.timetable-day-empty {
+  color: #94a3b8;
+  font-size: 11px;
+  text-align: center;
+  padding: 20px 4px;
+}
+.timetable-session-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 9px;
+  overflow-wrap: anywhere;
+}
+.timetable-session-time {
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.timetable-session-card h4 {
+  color: var(--primary);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.timetable-session-course {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 5px;
+}
+.timetable-session-detail {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 6px;
+  line-height: 1.4;
+}
+.timetable-session-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+.timetable-session-actions button {
+  padding: 6px 8px;
+  font-size: 10px;
+  cursor: pointer;
+}
+.timetable-empty {
+  grid-column: 1 / -1;
+}
+.time-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 700px) {
+  .timetable .panel-header {
+    align-items: flex-start;
+  }
+  .timetable-week {
+    grid-template-columns: repeat(7, minmax(145px, 1fr));
+  }
+  .time-fields {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .timetable-toolbar {
+    align-items: flex-start;
+  }
+}
