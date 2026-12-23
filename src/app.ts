@@ -1,3 +1,5 @@
+import "./focus-timer";
+
 // STUDYOS - Study Planner & Tracker App
 
 interface StudyTask {

@@ -69,6 +69,102 @@
         </header>
 
         <div class="content-wrapper">
+          <!-- FOCUS TIMER -->
+          <section class="panel focus-timer-panel" id="focus">
+            <div class="section-heading">
+              <div>
+                <h2>Focus Timer</h2>
+                <p>
+                  Stay focused, manage your breaks and make every study session
+                  count.
+                </p>
+              </div>
+              <span class="focus-badge">STUDYOS PRODUCTIVITY</span>
+            </div>
+
+            <div class="focus-layout">
+              <div class="focus-main">
+                <div class="timer-mode-selector">
+                  <button class="timer-mode active" data-timer-mode="focus">
+                    Focus
+                  </button>
+
+                  <button class="timer-mode" data-timer-mode="short">
+                    Short Break
+                  </button>
+
+                  <button class="timer-mode" data-timer-mode="long">
+                    Long Break
+                  </button>
+                </div>
+
+                <div class="timer-progress-area">
+                  <div class="timer-progress-ring" id="timer-progress-ring">
+                    <div class="timer-inner-circle">
+                      <span class="timer-label">TIME REMAINING</span>
+
+                      <h1 id="timer-display" aria-live="off">25:00</h1>
+
+                      <p id="timer-status">Ready for focus session</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="timer-controls">
+                  <button class="timer-button timer-start" id="timer-start">
+                    Start
+                  </button>
+
+                  <button
+                    class="timer-button timer-pause"
+                    id="timer-pause"
+                    disabled
+                  >
+                    Pause
+                  </button>
+
+                  <button
+                    class="timer-button timer-reset"
+                    id="timer-reset"
+                    disabled
+                  >
+                    Reset
+                  </button>
+                </div>
+
+                <p class="timer-tip">
+                  Tip: Put distractions aside and concentrate on one task at a
+                  time.
+                </p>
+              </div>
+
+              <div class="focus-sidebar">
+                <div class="focus-stat-card">
+                  <span>Completed Today</span>
+                  <h2 id="focus-session-count">0</h2>
+                  <small>Focus sessions</small>
+                </div>
+
+                <div class="focus-stat-card">
+                  <span>Today's Study Time</span>
+                  <h2 id="focus-today-time">0 hrs</h2>
+                  <small>Time spent focusing today</small>
+                </div>
+
+                <div class="focus-stat-card">
+                  <span>Total Study Time</span>
+                  <h2 id="focus-total-time">0 hrs</h2>
+                  <small>All completed focus sessions</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="focus-history-section">
+              <h3>Recent Focus Sessions</h3>
+              <div id="focus-history"></div>
+            </div>
+          </section>
+
           <section class="welcome-section">
             <div>
               <p class="eyebrow">STUDENT ACADEMIC PORTAL</p>
@@ -105,7 +201,7 @@
                 <span>Study Hours</span>
                 <div class="stat-icon green">◷</div>
               </div>
-              <h2>0 hrs</h2>
+              <h2 id="stat-hours">0 hrs</h2>
               <p>Total study time</p>
             </article>
             <article class="stat-card">

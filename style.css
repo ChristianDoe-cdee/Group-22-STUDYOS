@@ -1084,3 +1084,326 @@ footer {
     align-items: flex-start;
   }
 }
+
+/* ========================================
+   STUDYOS FOCUS TIMER
+======================================== */
+
+.focus-timer-panel {
+  margin-bottom: 28px;
+  padding: 28px;
+}
+
+.focus-badge {
+  background: #EAF0F8;
+  color: #2F4A75;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 9px 13px;
+  border-radius: 20px;
+}
+
+.focus-layout {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 35px;
+  align-items: center;
+  margin-top: 30px;
+}
+
+.focus-main {
+  text-align: center;
+}
+
+.timer-mode-selector {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.timer-mode {
+  border: 1px solid #E2E8F0;
+  background: #FFFFFF;
+  color: #64748B;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.timer-mode:hover {
+  border-color: #2F4A75;
+  color: #2F4A75;
+}
+
+.timer-mode.active {
+  background: #2F4A75;
+  color: #FFFFFF;
+  border-color: #2F4A75;
+}
+
+.timer-progress-area {
+  display: flex;
+  justify-content: center;
+  margin: 35px 0;
+}
+
+.timer-progress-ring {
+  --progress: 0deg;
+
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+
+  background: conic-gradient(
+    #B79A64 var(--progress),
+    #E9EDF3 var(--progress)
+  );
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: background 0.25s linear;
+}
+
+.timer-inner-circle {
+  width: 232px;
+  height: 232px;
+  background: #FFFFFF;
+  border-radius: 50%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.timer-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #94A3B8;
+}
+
+.timer-inner-circle h1 {
+  font-size: 55px;
+  font-weight: 700;
+  color: #2F4A75;
+  margin: 12px 0;
+  letter-spacing: 2px;
+}
+
+.timer-inner-circle p {
+  font-size: 12px;
+  color: #64748B;
+}
+
+.timer-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.timer-button {
+  border: none;
+  padding: 12px 27px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.timer-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.timer-start {
+  background: #2F4A75;
+  color: #FFFFFF;
+}
+
+.timer-start:hover:not(:disabled) {
+  background: #203957;
+}
+
+.timer-pause {
+  background: #EAF0F8;
+  color: #2F4A75;
+}
+
+.timer-reset {
+  background: #F1F5F9;
+  color: #64748B;
+}
+
+.timer-tip {
+  color: #94A3B8;
+  font-size: 12px;
+  margin-top: 22px;
+}
+
+.focus-sidebar {
+  display: grid;
+  gap: 15px;
+}
+
+.focus-stat-card {
+  background: #F5F7FA;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.focus-stat-card span {
+  display: block;
+  color: #64748B;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.focus-stat-card h2 {
+  font-size: 27px;
+  color: #2F4A75;
+  margin: 10px 0 5px;
+}
+
+.focus-stat-card small {
+  color: #94A3B8;
+  font-size: 11px;
+}
+
+.focus-history-section {
+  border-top: 1px solid #E2E8F0;
+  margin-top: 35px;
+  padding-top: 25px;
+}
+
+.focus-history-section h3 {
+  color: #263445;
+  font-size: 16px;
+  margin-bottom: 18px;
+}
+
+.focus-history-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px 0;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.focus-history-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #EAF0F8;
+  color: #2F4A75;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+}
+
+.focus-history-info {
+  flex: 1;
+}
+
+.focus-history-info strong {
+  display: block;
+  font-size: 13px;
+  color: #263445;
+}
+
+.focus-history-info small {
+  display: block;
+  color: #94A3B8;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.focus-history-duration {
+  color: #2F4A75;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.focus-empty {
+  text-align: center;
+  padding: 25px;
+  color: #94A3B8;
+}
+
+.focus-empty span {
+  font-size: 28px;
+}
+
+.focus-empty p {
+  font-size: 13px;
+  margin: 10px 0 5px;
+}
+
+.focus-empty small {
+  font-size: 11px;
+}
+
+@media (max-width: 768px) {
+  .focus-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .focus-timer-panel {
+    padding: 20px;
+  }
+
+  .timer-progress-ring {
+    width: 230px;
+    height: 230px;
+  }
+
+  .timer-inner-circle {
+    width: 204px;
+    height: 204px;
+  }
+
+  .timer-inner-circle h1 {
+    font-size: 46px;
+  }
+
+  .focus-sidebar {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .timer-mode {
+    padding: 9px 13px;
+    font-size: 11px;
+  }
+
+  .timer-button {
+    padding: 11px 19px;
+  }
+
+  .timer-progress-ring {
+    width: 210px;
+    height: 210px;
+  }
+
+  .timer-inner-circle {
+    width: 184px;
+    height: 184px;
+  }
+
+  .timer-inner-circle h1 {
+    font-size: 40px;
+  }
+}
