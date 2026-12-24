@@ -990,7 +990,81 @@ function displayTimetable(): void {
     timetableWeek.appendChild(column);
   });
 }
+// EXAMINATIONS
+const examDialog = document.querySelector<HTMLDialogElement>("#exam-dialog");
+const examCourse = document.querySelector<HTMLSelectElement>("#exam-course");
 
+document.querySelector("#add-exam-btn")?.addEventListener("click", () => {
+  examCourse?.replaceChildren(
+    ...courses.map((c) => new Option(`${c.code} - ${c.title}`, String(c.id))),
+  );
+  examDialog?.showModal();
+});
+
+document.querySelector("#cancel-exam")?.addEventListener("click", () => {
+  examDialog?.close();
+});
+interface Exam {
+  id: number;
+  courseId: number;
+  date: string;
+  time: string;
+  venue: string;
+}
+
+const exams: Exam[] = JSON.parse(localStorage.getItem("studyos-exams") ?? "[]");
+const examValue = (id: string) =>
+  document.querySelector<HTMLInputElement | HTMLSelectElement>(id)!.value;
+
+function displayExams(): void {
+  const list = document.querySelector("#exam-list");
+  if (!list) return;
+if (exams.length === 0) {
+  list.textContent = "No exams added yet.";
+  return;
+}
+
+  exams.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  const today = new Date().setHours(0, 0, 0, 0);
+
+  list.replaceChildren(
+    ...exams.map((exam) => {
+      const course = courses.find((c) => c.id === exam.courseId);
+      const examDay = new Date(`${exam.date}T00:00`).getTime();
+      const days = Math.round((examDay - today) / 86400000);
+      const when =
+        days < 0 ? "Past" : days === 0 ? "Today" : `${days} day(s) left`;
+      const item = document.createElement("p");
+      item.textContent = `${course?.code ?? "Deleted course"} | ${exam.date} ${exam.time} | ${exam.venue} | ${when}`;
+     const remove = document.createElement("button");
+remove.type = "button";
+remove.className = "secondary-button";
+remove.textContent = "Delete";
+remove.addEventListener("click", () => {
+  if (!confirm("Delete this exam?")) return;
+  exams.splice(exams.indexOf(exam), 1);
+  localStorage.setItem("studyos-exams", JSON.stringify(exams));
+  displayExams();
+});
+item.append(" ", remove);
+      return item;
+    }),
+  );
+}
+
+document.querySelector("#exam-form")?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  exams.push({
+    id: Date.now(),
+    courseId: Number(examValue("#exam-course")),
+    date: examValue("#exam-date"),
+    time: examValue("#exam-time"),
+    venue: examValue("#exam-venue").trim(),
+  });
+  localStorage.setItem("studyos-exams", JSON.stringify(exams));
+  displayExams();
+  examDialog?.close();
+});
 // ==============================
 // INITIALISE APP
 // ==============================
@@ -1003,4 +1077,5 @@ populateAssignmentCourseOptions();
 populateSessionCourseOptions();
 displayAssignments();
 displayTimetable();
+displayExams();
 updateDashboardStats();
