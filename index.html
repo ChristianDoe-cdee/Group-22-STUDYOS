@@ -292,7 +292,43 @@
                 </div>
               </div>
             </section>
+<dialog id="exam-dialog" class="course-dialog">
+  <form id="exam-form">
+    <div class="dialog-header"><h2>Add an Exam</h2></div>
+    <div class="form-group">
+      <label for="exam-course">Course</label>
+      <select id="exam-course" required></select>
+    </div>
+    <div class="form-group">
+      <label for="exam-date">Date</label>
+      <input type="date" id="exam-date" required />
+    </div>
+    <div class="form-group">
+      <label for="exam-time">Time</label>
+      <input type="time" id="exam-time" required />
+    </div>
+    <div class="form-group">
+      <label for="exam-venue">Venue</label>
+      <input type="text" id="exam-venue" required />
+    </div>
+    <div class="dialog-actions">
+      <button type="button" class="secondary-button" id="cancel-exam">Cancel</button>
+      <button type="submit" class="primary-button">Save Exam</button>
+    </div>
+  </form>
+</dialog><section class="panel" id="examinations">
+  <div class="panel-header">
+    <div>
+      <h2>Upcoming Examinations</h2>
+      <p>Your exam dates and countdown</p>
+    </div>
+    <button type="button" class="primary-button" id="add-exam-btn">+ Add Exam</button>
+  </div>
 
+  <div id="exam-list">
+    <p>No exams added yet.</p>
+  </div>
+</section>
             <section class="panel progress-panel" id="analytics">
               <div class="panel-header">
                 <div>
